@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Apprendre l'allemand avec leader blaoga</title>
+<meta name="description" content="Apprendre l'allemand du A1 au C1 : 120 leçons, tests, dictionnaire, conjugueur et audio." />
+
+<!-- PWA : rend le site installable sur Android (Chrome) -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#FFCC00" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #141414; }
+  #root { min-height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React + Babel (transforme le JSX directement dans le navigateur, sans étape de build) -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react" src="app.js"></script>
+
+<script>
+  // Enregistrement du service worker : nécessaire pour l'installabilité + le hors-ligne
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
